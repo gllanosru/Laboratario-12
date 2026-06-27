@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15.0" prefWidth="1000.0" prefHeight="600.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ucv.lab12.controller.VideojuegoController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label text="Mantenimiento de Videojuegos"
+           style ="-fx-font-size:22; -fx-font-weight:bold; -fx-text-fill:#1565C0;">
+        <font><Font size="22.0" /></font>
+    </Label>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT"
+          style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 1);">
+        <children>
+            <VBox spacing="5.0">
+                <Label text="Nombre del Videojuego:">
+                    <font><Font name="System Bold" size="12.0"/></font>
+                </Label>
+                <TextField fx:id="txtNombreFiltro" promptText="Buscar por nombre..." prefWidth="220.0" style="-fx-pref-height: 30;"/>
+            </VBox>
+
+            <VBox spacing="5.0">
+                <Label text="Consola:">
+                    <font><Font name="System Bold" size="12.0"/></font>
+                </Label>
+                <TextField fx:id="txtConsolaFiltro" promptText="Ej: PS5, Nintendo Switch..." prefWidth="180.0" style="-fx-pref-height: 30;"/>
+            </VBox>
+
+            <Button fx:id="btnBuscar" text="Buscar" onAction="#onBuscar" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-pref-height: 30; -fx-padding: 0 20 0 20;">
+                <HBox.margin><Insets top="20.0"/></HBox.margin>
+            </Button>
+        </children>
+    </HBox>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <children>
+            <Button fx:id="btnCrear" text="+ Nuevo Videojuego" onAction="#onCrear" style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-pref-height: 32;"/>
+            <Button fx:id="btnEliminarSeleccionados" text="Eliminar Seleccionados" onAction="#onEliminarSeleccionados" style="-fx-background-color: #c62828; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-pref-height: 32;"/>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblTotal" text="Total: 0 registro(s)" textFill="#555555">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+        </children>
+    </HBox>
+
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS" style="-fx-background-radius: 5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);">
+        <columns>
+            <TableColumn fx:id="colSeleccion" prefWidth="40.0" resizable="false" sortable="false" style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="colId" prefWidth="60.0" text="ID" style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="colNombre" prefWidth="180.0" text="Nombre" />
+            <TableColumn fx:id="colConsola" prefWidth="110.0" text="Consola" style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="colGenero" prefWidth="110.0" text="Género" />
+            <TableColumn fx:id="colClasificacion" prefWidth="90.0" text="Clasificación" style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="colDescripcion" prefWidth="150.0" text="Descripción" />
+            <TableColumn fx:id="colIdDesarrollador" prefWidth="80.0" text="ID Des." style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="colIdDistribuidor" prefWidth="80.0" text="ID Dist." style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="colAcciones" prefWidth="140.0" text="Acciones" resizable="false" style="-fx-alignment: CENTER;" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+</VBox>
