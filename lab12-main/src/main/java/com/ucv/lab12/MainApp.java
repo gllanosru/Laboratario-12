@@ -11,24 +11,17 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ucv/lab12/main-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ucv/lab12/deuda-view.fxml"));
 
         loader.setControllerFactory(AppContext.getInstance()::getController);
 
         Parent root = loader.load();
         Scene scene = new Scene(root);
 
-        stage.setTitle("Sistema de Gestión Integral (Distribución y Videojuegos) - UCV");
+        stage.setTitle("Sistema de Control de Deudas Administrativas v1.0 - UGEL Ilo");
         stage.setScene(scene);
-        stage.setResizable(true);
+        stage.setResizable(false);
         stage.show();
-    }
-
-    @Override
-    public void stop() {
-        AppContext.getInstance().destroy();
-
     }
 
     public static void main(String[] args) {
